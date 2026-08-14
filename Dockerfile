@@ -7,14 +7,11 @@ WORKDIR /app
 # Install uv
 RUN apt-get update && apt-get install -y curl && \
     curl -LsSf https://astral.sh/uv/install.sh | sh && \
-    echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> "$HOME/.bashrc" && \
-    ln -s /root/.cargo/bin/uv /usr/local/bin/uv && \
-    ls -l /root/.cargo/bin/ && \
-    ls -l /usr/local/bin/ && \
-    echo $PATH
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc" && \
+    ln -s /root/.local/bin/uv /usr/local/bin/uv
 
 # Create a virtual environment
-RUN /root/.cargo/bin/uv venv .venv
+RUN /root/.local/bin/uv venv .venv
 
 # Install litellm[proxy]
 RUN .venv/bin/uv pip install litellm[proxy]
