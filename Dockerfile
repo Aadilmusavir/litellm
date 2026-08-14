@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y curl && \
     ln -s /root/.cargo/bin/uv /usr/local/bin/uv
 
 # Create a virtual environment
-RUN uv venv .venv
+RUN /root/.cargo/bin/uv venv .venv
 
 # Install litellm[proxy]
 RUN .venv/bin/uv pip install litellm[proxy]
