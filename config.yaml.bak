@@ -1,0 +1,8 @@
+model_list:
+  - model_name: opencode-model
+    litellm_params:
+      model: opencode/your-model-name
+      api_key: os.environ/OPENCODE_API_KEY
+
+general_settings:
+  master_key: sk-admin-12345
