@@ -8,7 +8,10 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y curl && \
     curl -LsSf https://astral.sh/uv/install.sh | sh && \
     echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> "$HOME/.bashrc" && \
-    ln -s /root/.cargo/bin/uv /usr/local/bin/uv
+    ln -s /root/.cargo/bin/uv /usr/local/bin/uv && \
+    ls -l /root/.cargo/bin/ && \
+    ls -l /usr/local/bin/ && \
+    echo $PATH
 
 # Create a virtual environment
 RUN /root/.cargo/bin/uv venv .venv
